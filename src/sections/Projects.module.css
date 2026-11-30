@@ -88,7 +88,10 @@
 }
 
 .name {
-  font-size: var(--t-h2);
+  /* Project titles live in narrow catalogue columns, unlike section headings.
+     A card-specific scale keeps long names readable without making their
+     headers dominate the description or the expandable technology list. */
+  font-size: clamp(1.5rem, 2.25vw, 2rem);
   color: var(--c-text);
 }
 
