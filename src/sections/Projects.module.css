@@ -1,5 +1,9 @@
 /* IOTA - Projects section. Uses the shared Card surface and its pointer sheen
    so project entries feel native to the rest of the content world. */
+.catalogue {
+  position: relative;
+}
+
 .grid {
   position: relative;
   /* Expanded cards may extend past the section's normal bottom edge. Keep
@@ -11,6 +15,71 @@
   /* Project cards form one deliberate catalogue row, so they share a common
      height even when an entry's summary is shorter. */
   align-items: stretch;
+}
+
+.pagination {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-6);
+  margin-top: calc(var(--s-8) * -1);
+  padding: var(--s-12) var(--s-6) var(--s-2);
+  border-top: 1px solid color-mix(in srgb, var(--c-blue) 28%, transparent);
+  background: linear-gradient(to bottom, transparent, var(--c-black) 48%);
+  z-index: 3;
+}
+
+.paginationHint {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--c-text-faint);
+}
+
+.paginationControls,
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.pageButton,
+.pageNumber {
+  border: 1px solid var(--c-hairline);
+  background: color-mix(in srgb, var(--c-card) 80%, transparent);
+  color: var(--c-text-mute);
+  font-family: var(--f-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  transition: color var(--d-fast) var(--e-out), border-color var(--d-fast) var(--e-out), background var(--d-fast) var(--e-out);
+}
+
+.pageButton {
+  padding: var(--s-3) var(--s-4);
+}
+
+.pageNumber {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.pageButton:hover:not(:disabled),
+.pageButton:focus-visible,
+.pageNumber:hover,
+.pageNumber:focus-visible,
+.activePage {
+  border-color: var(--c-blue);
+  background: color-mix(in srgb, var(--c-blue) 15%, var(--c-card));
+  color: var(--c-text);
+}
+
+.pageButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
 }
 
 .cell {
@@ -283,6 +352,18 @@
     overflow: visible;
     opacity: 1;
     transform: none;
+  }
+
+  .pagination {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--s-4);
+    margin-top: calc(var(--s-6) * -1);
+    padding: var(--s-10) 0 0;
+  }
+
+  .paginationControls {
+    justify-content: space-between;
   }
 }
 
